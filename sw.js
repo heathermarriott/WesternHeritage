@@ -1,4 +1,4 @@
-const CACHE_NAME = 'western-heritage-cache-v20'; // Increment cache version for update
+const CACHE_NAME = 'western-heritage-cache-v21'; // Increment cache version for update
 
 // List of static assets to cache on install. This needs to include every
 // page/script/style/data file the app can navigate or fetch to, not just the
@@ -38,8 +38,8 @@ const STATIC_ASSETS = [
   // opportunistic isImage path below.
   'assets/hat.png',
   'assets/teddy.png',
-  'assets/annie.png',
-  'assets/wyatt.png',
+  'assets/kate.png',
+  'assets/sharlot.png',
   'assets/horse.png',
   'assets/flags.png',
   'assets/appIcon1080x1080.png',

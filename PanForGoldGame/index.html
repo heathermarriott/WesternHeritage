@@ -71,6 +71,7 @@
     </div>
   </div>
 
+<script src="../js/lang-switcher.js"></script>
 <script src="script.js"></script>
 <script>
     // --- Translation Loader ---
@@ -101,8 +102,10 @@
         window.history.back();
     });
 
-    // Load translations when the page loads
+    // Load translations when the page loads or when language changes
     applyPageTranslations();
+    window.addEventListener('languagechange-app', applyPageTranslations);
+    window.addEventListener('pageshow', applyPageTranslations);
 
     // --- Stage Scaling Logic ---
     // Reads the device dimensions from the CSS custom properties in

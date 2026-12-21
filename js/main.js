@@ -67,6 +67,21 @@ function applyTranslations() {
 
 // --- INITIALIZATION ---
 
+// Listen for language changes from the top-right language switcher
+window.addEventListener("languagechange-app", (e) => {
+    if (e.detail && e.detail.language) {
+        loadLanguage(e.detail.language);
+    }
+});
+
+// Keep language in sync when returning via browser back (e.g. from Games)
+window.addEventListener("pageshow", () => {
+    const savedLanguage = localStorage.getItem("language") || "en";
+    if (document.documentElement.lang !== savedLanguage) {
+        loadLanguage(savedLanguage);
+    }
+});
+
 // Add a click listener to every link in the navigation menu
 document.querySelectorAll("#menu a").forEach(item => {
     item.addEventListener("click", function(e){

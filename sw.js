@@ -1,4 +1,4 @@
-const CACHE_NAME = 'western-heritage-cache-v19'; // Increment cache version for update
+const CACHE_NAME = 'western-heritage-cache-v20'; // Increment cache version for update
 
 // List of static assets to cache on install. This needs to include every
 // page/script/style/data file the app can navigate or fetch to, not just the
@@ -12,6 +12,7 @@ const STATIC_ASSETS = [
   'games.html',
   'css/style.css',
   'js/main.js',
+  'js/lang-switcher.js',
   'js/i18n.js',
   'js/renderer.js',
   'js/ui.js',

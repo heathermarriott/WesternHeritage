@@ -613,5 +613,7 @@
   }
 
   initializeGame();
+  window.addEventListener('languagechange-app', applyPageTranslations);
+  window.addEventListener('pageshow', applyPageTranslations);
 
 })();

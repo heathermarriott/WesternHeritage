@@ -87,6 +87,18 @@ function applyTranslations() {
     if (speedSelectDisplay && speedSelectDisplay.classList.contains("visible")) {
         renderSpeedSelect();
     }
+
+    // Re-render the game-over screen too, if it's currently showing.
+    if (gameOverDisplay && gameOverDisplay.innerHTML.trim() !== "") {
+        gameOverDisplay.innerHTML = `
+            <h2>${t.timeUp}</h2>
+            <p>${t.roundedUp.replace('{score}', score)}</p>
+            <button id="playAgain" class="avatarBtn">${t.playAgain}</button>
+            <button id="changeSpeed" class="avatarBtn speed-btn">${t.changeSpeed}</button>
+        `;
+        document.getElementById("playAgain").addEventListener("click", startGame);
+        document.getElementById("changeSpeed").addEventListener("click", renderSpeedSelect);
+    }
 }
 
 /**
@@ -196,3 +208,7 @@ horse.addEventListener("click", () => {
 // Initialize the game when the script loads - show the speed picker first
 // rather than jumping straight into a round.
 loadLanguage().then(renderSpeedSelect);
+
+// Update translations live when changed from the top-right language switcher
+window.addEventListener("languagechange-app", loadLanguage);
+window.addEventListener("pageshow", loadLanguage);

@@ -1,8 +1,6 @@
 {
   "_comment": "This file contains all the text for the website translated to German.",
-  "pageTitle": "Prescott Western Heritage Center",
   "menu": {
-    "openMenuTitle": "Menü Öffnen",
     "title": "Menü",
     "selectAvatar": "Charakter Auswählen",
     "askQuestion": "Frage Stellen",
@@ -11,18 +9,10 @@
     "prescottTimeline": "Prescott-Zeitstrahl",
     "games": "Spiele"
   },
-  "home": {
-    "welcomeMessage": "Klicke auf den Cowboyhut, um das Navigationsmenü zu öffnen."
-  },
   "avatar": {
     "heading": "Wähle Deinen Charakter",
     "selectedHeading": "Charakter Ausgewählt!",
     "selectedMessage": "Dein Abenteuer kann beginnen. Klicke auf den Cowboyhut, um das Navigationsmenü zu öffnen."
-  },
-  "askQuestion": {
-    "bucky": "Wer war Bucky O'Neill?",
-    "rodeo": "Wann begann das Prescott-Rodeo?",
-    "whoAreYou": "Wer bist du?"
   },
   "trivia": {
     "heading": "Prescott-Quiz-Herausforderung",
@@ -68,7 +58,6 @@
     "speedMedium": "Mittel",
     "speedFast": "Schnell",
     "changeSpeed": "Geschwindigkeit ändern",
-    "heading": "Cowboy-Zusammentrieb - klicke auf das Pferd",
     "leanLeft": "NACH LINKS LEHNEN",
     "leanRight": "NACH RECHTS LEHNEN",
     "newRide": "Neuer Ritt",
@@ -95,14 +84,6 @@
     "panForGoldModalL3": "Sammeln: Sobald Schmutz von einem Goldflocken, Nugget oder Edelstein entfernt ist, tippe darauf, um es zu deiner Beute hinzuzufügen. Graue Steine sind wertlos!",
     "panForGoldModalL4": "Erneut spielen: Wenn die Pfanne leer ist, drücke 'Neuer Schöpfer', um ein neues Spiel zu starten. Dein bester Punktestand wird gespeichert.",
     "panForGoldModalCloseBtn": "Verstanden!",
-    "panForGoldCollectibles": {
-      "rock": "Stein",
-      "gold_flake": "Goldflocke",
-      "gold_nugget": "Goldklumpen",
-      "ruby": "Rubin",
-      "sapphire": "Saphir",
-      "emerald": "Smaragd"
-    },
     "rodeoReflexesTitle": "Rodeo-Reflexe",
     "rodeoReflexesSubtitle": "Bleib 8 Sekunden im Gleichgewicht für einen 'Qualifizierten Ritt'. Ein Bocksprung zu viel und du bist runter!",
     "rodeoReflexesHudRideTime": "Rittzeit",
@@ -119,21 +100,6 @@
     "rodeoModalL5": "Halte durch: Bleibe 8 Sekunden drauf für einen Qualifizierten Ritt — und mach weiter für Bonuszeit, wenn du dich traust!",
     "rodeoReflexesQualifiedRideSuffix": " — Qualifizierter Ritt!"
   },
-  "settings": {
-    "heading": "Einstellungen",
-    "displaySizeHeading": "Bildschirmgröße",
-    "displaySizeIntro": "Wähle aus, wie die Anwendung angezeigt werden soll.",
-    "languageHeading": "Sprache",
-    "languageIntro": "Wähle deine bevorzugte Sprache.",
-    "save": "Einstellungen Speichern",
-    "saved": "Einstellungen gespeichert!",
-    "displayLabel": "Anzeige:",
-    "languageLabel": "Sprache:"
-  },
-  "common": {
-    "underConstruction": "Dieser Bereich befindet sich im Aufbau."
-  },
-
   "timeline": {
   "heading": "Der Prescott-Pfad",
   "intro": "Tippe auf eine Markierung, um die Geschichte der Stadt Jahr für Jahr zu verfolgen.",

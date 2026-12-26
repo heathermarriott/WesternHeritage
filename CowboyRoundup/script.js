@@ -20,7 +20,6 @@ const gameArea = document.getElementById("gameArea");
 const gameOverDisplay = document.getElementById("gameOver");
 const speedSelectDisplay = document.getElementById("speedSelect");
 let scoreDisplay = document.getElementById("gameScore");
-const gameHeading = document.getElementById("gameHeading");
 const gameStats = document.getElementById("gameStats"); // This is the container now
 
 /**

@@ -5,7 +5,7 @@
  * background video management, and stage scaling.
  */
 
-let menu, hatButton, closeBtn, stage, introVideo, content;
+let menu, hatButton, closeBtn, stage, introVideo;
 
 /**
  * Switches the background video source and plays it.
@@ -17,16 +17,6 @@ export function switchVideo(filename) {
     introVideo.load();
     introVideo.style.display = 'block';
     introVideo.play().catch(() => {});
-}
-
-/**
- * Hides the video and displays the current avatar as a static background.
- * @param {string} currentAvatarImg - The path to the avatar image.
- */
-export function showStaticAvatar(currentAvatarImg) {
-    introVideo.style.display = 'none';
-    introVideo.pause();
-    content.innerHTML = `<img src="${currentAvatarImg}" id="centerImage" alt="Avatar" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">`;
 }
 
 /**
@@ -82,7 +72,6 @@ export function initializeUI(elements) {
     closeBtn = elements.closeBtn;
     stage = elements.stage;
     introVideo = elements.introVideo;
-    content = elements.content;
 
     initializeMenuControls();
     initializeStageScaling();

@@ -1,32 +1,18 @@
 {
   "_comment": "This file contains all the text for the website in English",
-  "pageTitle": "Prescott Western Heritage Center",
   "menu": {
-    "openMenuTitle": "Open Menu",
     "title": "Menu",
     "selectAvatar": "Select Character",
     "askQuestion": "Ask a Question",
     "prescottTrivia": "Prescott Trivia",
     "firstRodeo": "First Rodeo?",
     "prescottTimeline": "Prescott Timeline",
-    "games": "Games",
-    "settings": "Settings"
-  },
-  "home": {
-    "welcomeMessage": "Click the cowboy hat to open the navigation menu."
+    "games": "Games"
   },
   "avatar": {
     "heading": "Select Your Character",
-    "theodoreRoosevelt": "Theodore Roosevelt",
-    "bigNoseKate": "Big Nose Kate",
-    "wyattEarp": "Wyatt Earp",
     "selectedHeading": "Character Selected!",
     "selectedMessage": "Your adventure is ready to begin. Click the cowboy hat to open the navigation menu."
-  },
-  "askQuestion": {
-    "bucky": "Who was Bucky O'Neill?",
-    "rodeo": "When did the Prescott Rodeo start?",
-    "whoAreYou": "Who are you?"
   },
   "trivia": {
     "heading": "Prescott Trivia Challenge",
@@ -72,7 +58,6 @@
     "speedMedium": "Medium",
     "speedFast": "Fast",
     "changeSpeed": "Change Speed",
-    "heading": "Cowboy Roundup - click on the horse",
     "leanLeft": "LEAN LEFT",
     "leanRight": "LEAN RIGHT",
     "newRide": "New Ride",
@@ -99,14 +84,6 @@
     "panForGoldModalL3": "Collect: Once dirt clears off a gold flake, nugget, or gem, tap it to add it to your haul. Plain gray rocks are worthless!",
     "panForGoldModalL4": "Play Again: When the pan is empty, hit \"New Scoop\" to start a brand new game. Your best score is saved on this device.",
     "panForGoldModalCloseBtn": "Got It!",
-    "panForGoldCollectibles": {
-      "rock": "Rock",
-      "gold_flake": "Gold Flake",
-      "gold_nugget": "Gold Nugget",
-      "ruby": "Ruby",
-      "sapphire": "Sapphire",
-      "emerald": "Emerald"
-    },
     "rodeoReflexesTitle": "Rodeo Reflexes",
     "rodeoReflexesSubtitle": "Stay balanced for the full 8 seconds to score a Qualified Ride. One buck too many and you're off!",
     "rodeoReflexesHudRideTime": "Ride Time",
@@ -123,27 +100,7 @@
     "rodeoModalL5": "Go the Distance: Stay on for a full 8 seconds to score a Qualified Ride — then keep going for bonus time if you dare!",
     "rodeoReflexesQualifiedRideSuffix": " — Qualified Ride!"
   },
-  "settings": {
-    "heading": "Settings",
-    "displaySizeHeading": "Display Size",
-    "displaySizeIntro": "Select how the application should be displayed.",
-    "languageHeading": "Language",
-    "languageIntro": "Select your preferred language.",
-    "english": "English",
-    "spanish": "Spanish",
-    "german": "German",
-    "french": "French",
-    "italian": "Italian",
-    "save": "Save Settings",
-    "saved": "Settings saved!",
-    "displayLabel": "Display:",
-    "languageLabel": "Language:"
-  },
-  "common": {
-    "underConstruction": "This section is under construction."
-  },
-
-"timeline": {
+  "timeline": {
     "heading": "The Prescott Trail",
     "intro": "Tap any marker to follow the town's story, year by year.",
     "trailEnd": "The trail continues today \u2014 Prescott's story is still being written.",

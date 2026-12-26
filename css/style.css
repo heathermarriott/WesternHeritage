@@ -501,7 +501,7 @@ main:has(#content.transparent){
 }
 
 /* Styling for the trivia score display */
-#score{
+#triviaScore{
     margin-top:calc(25px * var(--scale));
     color:var(--color-brown);
     font-size:calc(28px * var(--scale));

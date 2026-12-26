@@ -411,49 +411,5 @@ export function renderPage(page, context) {
         renderTimelinePage(context);
     } else if (page === "First Professional Rodeo") {
         renderFirstRodeoPage(context);
-
-    } else if (page === "Settings") {
-        const savedLanguage = localStorage.getItem("language") || "en";
-        content.innerHTML = `
-            <img src="${currentAvatarImg}" id="centerImage" alt="Avatar" style="max-width:min(50%, calc(200px * var(--scale))); margin: 0 auto calc(20px * var(--scale)); display:block;">
-            <h2 data-lang-key="settings.heading">${translations.settings.heading}</h2>
-            <div class="question">
-                <h3 data-lang-key="settings.languageHeading">${translations.settings.languageHeading}</h3>
-                <p data-lang-key="settings.languageIntro">${translations.settings.languageIntro}</p>
-                <label>
-                    <input type="radio" name="language" value="en" ${savedLanguage === 'en' ? 'checked' : ''}>
-                    <span>English</span>
-                </label>
-                <br><br>
-
-                <label>
-                    <input type="radio" name="language" value="de" ${savedLanguage === 'de' ? 'checked' : ''}>
-                    <span>Deutsch</span>
-                </label>
-                <br><br>
-
-                <label>
-                    <input type="radio" name="language" value="es" ${savedLanguage === 'es' ? 'checked' : ''}>
-                    <span>Español</span>
-                </label>
-                <br><br>
-
-                <label>
-                    <input type="radio" name="language" value="fr" ${savedLanguage === 'fr' ? 'checked' : ''}>
-                    <span>Français</span>
-                </label>
-                <br><br>
-
-                <label>
-                    <input type="radio" name="language" value="it" ${savedLanguage === 'it' ? 'checked' : ''}>
-                    <span>Italiano</span>
-                </label>
-            </div>`;
-
-        document.querySelectorAll('input[name="language"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                context.loadLanguage(this.value);
-            });
-        });
     }
 }

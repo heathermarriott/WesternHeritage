@@ -42,27 +42,6 @@ function initializeMenuControls() {
 }
 
 /**
- * Sets up the stage scaling logic to fit the viewport.
- */
-function initializeStageScaling() {
-    function fitStage() {
-        const rootStyles = getComputedStyle(document.documentElement);
-        const deviceWidth = parseFloat(rootStyles.getPropertyValue("--device-width"));
-        const deviceHeight = parseFloat(rootStyles.getPropertyValue("--device-height"));
-
-        const scale = Math.min(
-            window.innerWidth / deviceWidth,
-            window.innerHeight / deviceHeight
-        );
-
-        stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
-    }
-
-    window.addEventListener("resize", fitStage);
-    fitStage();
-}
-
-/**
  * Initializes the UI module with necessary DOM elements and sets up controls.
  * @param {Object} elements - An object containing required DOM element references.
  */
@@ -74,5 +53,4 @@ export function initializeUI(elements) {
     introVideo = elements.introVideo;
 
     initializeMenuControls();
-    initializeStageScaling();
 }

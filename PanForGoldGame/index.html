@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pan for Gold!</title>
 <link rel="stylesheet" href="../css/style.css"> <!-- Main stylesheet for shared styles -->
+<link rel="stylesheet" href="../css/game-common.css"> <!-- Shared game layout & UI chrome -->
 <link rel="stylesheet" href="style.css"> <!-- Game-specific styles -->
 </head>
 <body>
@@ -52,7 +53,7 @@
 
         <p class="hint" data-lang-key="gamesMenu.panForGoldHint">Drag your finger inside the pan to wash the dirt away. Tap any gold, gem, or rock once it's uncovered to collect it!</p>
 
-        <a href="#" id="backToGames" class="game-link" style="margin-top: calc(20px * var(--scale));"><button class="avatarBtn" style="background: #888; font-size: calc(20px * var(--scale));" data-lang-key="game.backToGames">Back to Games Menu</button></a>
+        <a href="#" id="backToGames" data-action="back" class="game-link"><button class="avatarBtn" data-lang-key="game.backToGames">Back to Games Menu</button></a>
 
       </main>
     </div>
@@ -71,61 +72,11 @@
     </div>
   </div>
 
+<script src="../js/page-utils.js"></script>
 <script src="../js/lang-switcher.js"></script>
 <script src="script.js"></script>
 <script>
-    // --- Translation Loader ---
-    async function applyPageTranslations() {
-        const savedLanguage = localStorage.getItem("language") || "en";
-        let translations = {};
-        try {
-            const response = await fetch(`../${savedLanguage}.json`);
-            translations = await (response.ok ? response.json() : (await fetch('../en.json')).json());
-        } catch (error) {
-            console.error("Failed to load language file, falling back to English.", error);
-            translations = await (await fetch('../en.json')).json();
-        }
-        document.querySelectorAll('[data-lang-key]').forEach(el => {
-            const key = el.getAttribute('data-lang-key');
-            const text = key.split('.').reduce((o, i) => o ? o[i] : undefined, translations);
-            if (text) {
-                // Handle emojis in buttons
-                const emoji = el.textContent.match(/[\u{1F000}-\u{1FFFF}]/u);
-                el.textContent = (emoji ? emoji[0] + ' ' : '') + text;
-            }
-        });
-    }
-
-    // Go back to the previous page (games.html) without adding to history
-    document.getElementById('backToGames').addEventListener('click', function(e) {
-        e.preventDefault();
-        window.history.back();
-    });
-
-    // Load translations when the page loads or when language changes
-    applyPageTranslations();
-    window.addEventListener('languagechange-app', applyPageTranslations);
-    window.addEventListener('pageshow', applyPageTranslations);
-
-    // --- Stage Scaling Logic ---
-    // Reads the device dimensions from the CSS custom properties in
-    // ../css/style.css instead of hardcoding them here - that file is the
-    // single source of truth. (This duplicates script.js's own fitStage()
-    // below it, which does the same thing - left as-is rather than removed,
-    // since they're idempotent and removing one is a bigger, riskier change
-    // to make without being able to test on the actual device right now.)
-    function fitStage() {
-        const stage = document.getElementById('stage');
-        const rootStyles = getComputedStyle(document.documentElement);
-        const stageW = parseFloat(rootStyles.getPropertyValue('--device-width'));
-        const stageH = parseFloat(rootStyles.getPropertyValue('--device-height'));
-        const scale = Math.min(window.innerWidth / stageW, window.innerHeight / stageH);
-        const offsetX = (window.innerWidth - stageW * scale) / 2;
-        const offsetY = (window.innerHeight - stageH * scale) / 2;
-        stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-    }
-    window.addEventListener('resize', fitStage);
-    fitStage();
+    WHApp.initPageTranslations({ basePath: '../', preserveEmoji: true });
 </script>
 </body>
 </html>

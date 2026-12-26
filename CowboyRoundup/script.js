@@ -23,52 +23,28 @@ let scoreDisplay = document.getElementById("gameScore");
 const gameStats = document.getElementById("gameStats"); // This is the container now
 
 /**
- * Fetches and loads the language translations from a JSON file.
- * Defaults to English if the saved language is not found.
+ * Renders the game-over screen and wires up its action buttons.
  */
-async function loadLanguage() {
-    const savedLanguage = localStorage.getItem("language") || "en";
-    try {
-        const response = await fetch(`../${savedLanguage}.json`);
-        if (!response.ok) {
-            // Fallback to English if the language file doesn't exist
-            const enResponse = await fetch('../en.json');
-            translations = await enResponse.json();
-        } else {
-            translations = await response.json();
-        }
-        applyTranslations();
-    } catch (error) {
-        console.error("Failed to load language file, falling back to English.", error);
-        try {
-            const enResponse = await fetch('../en.json');
-            translations = await enResponse.json();
-            applyTranslations();
-        } catch (e) {
-            console.error("Failed to load even the English language file.", e);
-        }
-    }
+function renderGameOver() {
+    const t = translations.game;
+    if (!t || !gameOverDisplay) return;
+    gameOverDisplay.innerHTML = `
+        <h2>${t.timeUp}</h2>
+        <p>${t.roundedUp.replace('{score}', score)}</p>
+        <button id="playAgain" class="avatarBtn">${t.playAgain}</button>
+        <button id="changeSpeed" class="avatarBtn speed-btn">${t.changeSpeed}</button>
+    `;
+    document.getElementById("playAgain").addEventListener("click", startGame);
+    document.getElementById("changeSpeed").addEventListener("click", renderSpeedSelect);
 }
 
 /**
- * Applies the loaded translations to the game's UI elements.
+ * Applies the loaded translations to the game's dynamically generated UI elements.
  */
-function applyTranslations() {
+function applyDynamicTranslations(loadedTranslations) {
+    translations = loadedTranslations;
     const t = translations.game;
     if (!t) return;
-
-    // Apply to static elements with data-lang-key attributes
-    document.querySelectorAll('[data-lang-key]').forEach(element => {
-        const key = element.getAttribute('data-lang-key');
-        const keys = key.split('.');
-        let text = translations;
-        for (const k of keys) {
-            text = text ? text[k] : undefined;
-        }
-        if (text) {
-            element.textContent = text;
-        }
-    });
 
     // Apply to dynamically generated content
     gameStats.innerHTML = `
@@ -89,14 +65,7 @@ function applyTranslations() {
 
     // Re-render the game-over screen too, if it's currently showing.
     if (gameOverDisplay && gameOverDisplay.innerHTML.trim() !== "") {
-        gameOverDisplay.innerHTML = `
-            <h2>${t.timeUp}</h2>
-            <p>${t.roundedUp.replace('{score}', score)}</p>
-            <button id="playAgain" class="avatarBtn">${t.playAgain}</button>
-            <button id="changeSpeed" class="avatarBtn speed-btn">${t.changeSpeed}</button>
-        `;
-        document.getElementById("playAgain").addEventListener("click", startGame);
-        document.getElementById("changeSpeed").addEventListener("click", renderSpeedSelect);
+        renderGameOver();
     }
 }
 
@@ -185,15 +154,7 @@ function startGame() {
             clearInterval(timerId);
             clearTimeout(hopTimerId);
             horse.style.display = 'none';
-            const t = translations.game;
-            gameOverDisplay.innerHTML = `
-                <h2>${t.timeUp}</h2>
-                <p>${t.roundedUp.replace('{score}', score)}</p>
-                <button id="playAgain" class="avatarBtn">${t.playAgain}</button>
-                <button id="changeSpeed" class="avatarBtn speed-btn">${t.changeSpeed}</button>
-            `;
-            document.getElementById("playAgain").addEventListener("click", startGame);
-            document.getElementById("changeSpeed").addEventListener("click", renderSpeedSelect);
+            renderGameOver();
         }
     }, 1000);
 }
@@ -206,8 +167,7 @@ horse.addEventListener("click", () => {
 
 // Initialize the game when the script loads - show the speed picker first
 // rather than jumping straight into a round.
-loadLanguage().then(renderSpeedSelect);
-
-// Update translations live when changed from the top-right language switcher
-window.addEventListener("languagechange-app", loadLanguage);
-window.addEventListener("pageshow", loadLanguage);
+WHApp.initPageTranslations({
+    basePath: '../',
+    onApply: applyDynamicTranslations
+}).then(renderSpeedSelect);

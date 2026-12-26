@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rodeo Reflexes</title>
 <link rel="stylesheet" href="../css/style.css"> <!-- Main stylesheet for shared styles -->
+<link rel="stylesheet" href="../css/game-common.css"> <!-- Shared game layout & UI chrome -->
 <link rel="stylesheet" href="style.css"> <!-- Game-specific styles -->
 </head>
 <body>
@@ -62,7 +63,7 @@
 
         <p class="hint" data-lang-key="game.rodeoHint">Watch which way the bull tips, then hold the <em>opposite</em> lean button to correct it. It only gets wilder the longer you hang on!</p>
 
-        <a href="#" id="backToGames" class="game-link" style="margin-top: calc(20px * var(--scale));"><button class="avatarBtn" style="background: #888; font-size: calc(20px * var(--scale));" data-lang-key="game.backToGames">Back to Games Menu</button></a>
+        <a href="#" id="backToGames" data-action="back" class="game-link"><button class="avatarBtn" data-lang-key="game.backToGames">Back to Games Menu</button></a>
 
       </main>
     </div>
@@ -83,14 +84,8 @@
     </div>
   </div>
 
+<script src="../js/page-utils.js"></script>
 <script src="../js/lang-switcher.js"></script>
 <script src="script.js"></script>
-<script>
-    // Go back to the previous page (games.html) without adding to history
-    document.getElementById('backToGames').addEventListener('click', function(e) {
-        e.preventDefault();
-        window.history.back();
-    });
-</script>
 </body>
 </html>

@@ -1,23 +1,6 @@
 (() => {
   'use strict';
 
-  // ---------- Stage scaling ----------
-  // Reads the device dimensions from the CSS custom properties in
-  // ../css/style.css instead of hardcoding them here - that file is the
-  // single source of truth.
-  const rootStyles = getComputedStyle(document.documentElement);
-  const STAGE_W = parseFloat(rootStyles.getPropertyValue('--device-width'));
-  const STAGE_H = parseFloat(rootStyles.getPropertyValue('--device-height'));
-  function fitStage() {
-    const stage = document.getElementById('stage');
-    const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
-    const offsetX = (window.innerWidth - STAGE_W * scale) / 2;
-    const offsetY = (window.innerHeight - STAGE_H * scale) / 2;
-    stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-  }
-  window.addEventListener('resize', fitStage);
-  fitStage();
-
   // ---------- Setup ----------
   const canvas = document.getElementById('arenaCanvas');
   const ctx = canvas.getContext('2d');
@@ -577,33 +560,12 @@
     if (e.target === modalOverlay) modalOverlay.classList.remove('show');
   });
 
-  // --- Translation Loader ---
-  async function applyPageTranslations() {
-    const savedLanguage = localStorage.getItem("language") || "en";
-    try {
-        const response = await fetch(`../${savedLanguage}.json`);
-        translations = await (response.ok ? response.json() : (await fetch('../en.json')).json());
-    } catch (error) {
-        console.error("Failed to load language file, falling back to English.", error);
-        translations = await (await fetch('../en.json')).json();
-    }
-    document.querySelectorAll('[data-lang-key]').forEach(el => {
-        const key = el.getAttribute('data-lang-key');
-        const text = key.split('.').reduce((o, i) => o ? o[i] : undefined, translations);
-        if (text) {
-            const childSpan = el.querySelector('span');
-            if (childSpan) {
-                childSpan.textContent = text;
-            } else {
-                el.textContent = text;
-            }
-        }
-    });
-  }
-
   // ---------- Init ----------
   async function initializeGame() {
-    await applyPageTranslations();
+    await WHApp.initPageTranslations({
+      basePath: '../',
+      onApply: (t) => { translations = t; }
+    });
     requestAnimationFrame(loop);
 
     if (!localStorage.getItem('rodeo_seen_help')) {
@@ -613,7 +575,5 @@
   }
 
   initializeGame();
-  window.addEventListener('languagechange-app', applyPageTranslations);
-  window.addEventListener('pageshow', applyPageTranslations);
 
 })();

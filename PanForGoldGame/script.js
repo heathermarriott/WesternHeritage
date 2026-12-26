@@ -1,25 +1,6 @@
 (() => {
   'use strict';
 
-  // ---------- Stage scaling ----------
-  // Reads the device dimensions from the CSS custom properties in
-  // ../css/style.css instead of hardcoding them here - that file is the
-  // single source of truth (previously it disagreed with this file, at
-  // 2189x3890 vs this file's 2160x3840 - this file had it right).
-  const rootStyles = getComputedStyle(document.documentElement);
-  const STAGE_W = parseFloat(rootStyles.getPropertyValue('--device-width'));
-  const STAGE_H = parseFloat(rootStyles.getPropertyValue('--device-height'));
-
-  function fitStage() {
-    const stage = document.getElementById('stage');
-    const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
-    const offsetX = (window.innerWidth - STAGE_W * scale) / 2;
-    const offsetY = (window.innerHeight - STAGE_H * scale) / 2;
-    stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-  }
-  window.addEventListener('resize', fitStage);
-  fitStage();
-
   // ---------- Setup ----------
   const canvas = document.getElementById('panCanvas');
   const ctx = canvas.getContext('2d');

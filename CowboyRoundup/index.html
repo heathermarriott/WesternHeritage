@@ -31,37 +31,13 @@
                         <div id="speedSelect"></div>
                         <div id="gameOver"></div>
                     </div>
-                    <a href="#" id="backToGames" class="game-link"><button class="avatarBtn" data-lang-key="game.backToGames">Back to Games Menu</button></a>
+                    <a href="#" id="backToGames" data-action="back" class="game-link"><button class="avatarBtn" data-lang-key="game.backToGames">Back to Games Menu</button></a>
                 </div>
             </main>
         </div>
     </div>
+    <script src="../js/page-utils.js"></script>
     <script src="../js/lang-switcher.js"></script>
     <script src="script.js"></script>
-    <script>
-        // Go back to the previous page (games.html) without adding to history
-        document.getElementById('backToGames').addEventListener('click', function(e) {
-            e.preventDefault();
-            window.history.back();
-        });
-
-        // --- Stage Scaling Logic ---
-        // Reads the device dimensions from the CSS custom properties in
-        // ../css/style.css instead of hardcoding them here - that file is
-        // the single source of truth, so this can never drift out of sync
-        // with it again the way it previously did.
-        function fitStage() {
-            const stage = document.getElementById('stage');
-            const rootStyles = getComputedStyle(document.documentElement);
-            const stageW = parseFloat(rootStyles.getPropertyValue('--device-width'));
-            const stageH = parseFloat(rootStyles.getPropertyValue('--device-height'));
-            const scale = Math.min(window.innerWidth / stageW, window.innerHeight / stageH);
-            const offsetX = (window.innerWidth - stageW * scale) / 2;
-            const offsetY = (window.innerHeight - stageH * scale) / 2;
-            stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-        }
-        window.addEventListener('resize', fitStage);
-        fitStage();
-    </script>
 </body>
 </html>

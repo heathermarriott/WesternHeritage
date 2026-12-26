@@ -1,0 +1,198 @@
+/* Shared layout and UI chrome for full-screen kiosk canvas games
+   (PanForGoldGame and RodeoReflexes). Loaded after ../css/style.css and
+   before each game's local style.css. */
+
+:root {
+  --gold: #e6b422;
+  --gold-light: #ffd869;
+  --cream: #f5ecd9;
+  --ink: #2e2015;
+  --rust: #b8541f;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0906;
+  font-family: 'Nunito Sans', sans-serif;
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: var(--device-width);
+  height: var(--device-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-wrap {
+  width: 100%;
+  max-width: 2000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 40px 0;
+  flex: 1;
+}
+
+.hud {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: rgba(46, 38, 32, 0.55);
+  border: 3px solid rgba(230, 180, 34, 0.35);
+  border-radius: 26px;
+  padding: 34px 64px;
+  text-align: center;
+  min-width: 380px;
+  backdrop-filter: blur(2px);
+}
+
+.stat-label {
+  display: block;
+  font-size: 34px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  opacity: 0.85;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'Rye', serif;
+  font-size: 92px;
+  color: var(--cream);
+  margin-top: 8px;
+}
+
+.controls {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.btn {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  padding: 38px 78px;
+  border-radius: 26px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+  transform: translateY(10px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  color: var(--ink);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  background: rgba(245, 236, 217, 0.12);
+  color: var(--cream);
+  border: 3px solid rgba(245, 236, 217, 0.4);
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(245, 236, 217, 0.2);
+}
+
+.hint {
+  max-width: 1700px;
+  text-align: center;
+  font-size: 42px;
+  opacity: 0.8;
+  margin-top: 10px;
+  line-height: 1.5;
+  padding-bottom: 80px;
+}
+
+/* Official "back to menu" button — a leather-tone plaque button matching
+   the rest of the western signage. */
+.game-link {
+  flex-shrink: 0;
+  margin-top: 20px;
+}
+
+.game-link .avatarBtn {
+  background: linear-gradient(180deg, #8a6a45, #6b4f30);
+  border: 2px solid rgba(245, 236, 217, 0.5);
+  font-size: calc(20px * var(--scale));
+  text-transform: uppercase;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 14, 8, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: var(--cream);
+  color: var(--ink);
+  max-width: 1400px;
+  width: 85%;
+  border-radius: 34px;
+  padding: 80px 80px 60px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+  font-family: 'Rye', serif;
+  font-size: 90px;
+  color: var(--rust);
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+.modal ol {
+  padding-left: 50px;
+  line-height: 1.6;
+  font-size: 44px;
+}
+
+.modal ol li {
+  margin-bottom: 24px;
+}
+
+.modal .btn {
+  margin-top: 20px;
+  width: 100%;
+}

@@ -2,20 +2,6 @@ body {
     background: #2a3a4a;
 }
 
-/* Local #stage override: the shared css/style.css centers #stage with
-   top:50%/left:50% + translate(-50%,-50%), but this page's fitStage()
-   script (see index.html) overwrites the transform with its own
-   translate()+scale() that assumes the stage starts at the top-left
-   corner (like RodeoReflexes/PanForGoldGame do). Without this override,
-   losing the -50%,-50% self-centering shift throws the whole stage far
-   off-position. */
-#stage {
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform-origin: top left;
-}
-
 .scene {
     position: relative;
     width: 100%;
@@ -213,6 +199,10 @@ body {
     flex-direction: column;
     gap: clamp(4px, 1vh, calc(8px * var(--scale)));
     align-items: center;
+    font-size: calc(26px * var(--scale));
+    padding: calc(15px * var(--scale));
+    font-family: var(--font-display);
+    letter-spacing: .5px;
 }
 
 .stat-item {
@@ -259,8 +249,43 @@ body {
     box-shadow: inset 0 0 24px rgba(0,0,0,0.25), 0 6px 18px rgba(0,0,0,0.35);
 }
 
+/* The clickable horse image. Hidden by default so it doesn't flash on
+   screen behind the speed-select overlay before a round starts - script.js
+   sets display:block when a round actually begins. */
+#horse {
+    position: absolute;
+    width: calc(90px * var(--scale));
+    cursor: pointer;
+    display: none;
+    transition: left .25s, top .25s;
+    touch-action: manipulation;
+}
+
+#horse:hover {
+    transform: scale(1.08);
+}
+
 #gameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
     flex-shrink: 0;
+}
+
+#playAgain {
+    margin-top: calc(20px * var(--scale));
+    padding: calc(12px * var(--scale)) calc(28px * var(--scale));
+    font-size: calc(22px * var(--scale));
+    font-family: var(--font-display);
+    letter-spacing: .5px;
+    background: var(--color-brown);
+    color: var(--color-cream);
+    border: none;
+    border-radius: calc(8px * var(--scale));
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
 #gameOver h2 {

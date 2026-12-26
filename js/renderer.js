@@ -281,6 +281,14 @@ function renderFirstRodeoPage(context) {
 
 
 
+function setStaticAvatarBackground(introVideo, stage, currentAvatarImg) {
+    introVideo.style.display = 'none';
+    introVideo.pause();
+    stage.style.backgroundImage = `url('${currentAvatarImg}')`;
+    stage.style.backgroundSize = 'cover';
+    stage.style.backgroundPosition = 'center';
+}
+
 // --- PUBLIC RENDER FUNCTION ---
 
 /**
@@ -324,22 +332,12 @@ export function renderPage(page, context) {
             })();
             } else {
                 // A question video was just playing. Show the static avatar.
-                introVideo.style.display = 'none';
-                introVideo.pause();
-                stage.style.backgroundImage = `url('${currentAvatarImg}')`;
-                stage.style.backgroundSize = 'cover';
-                stage.style.backgroundPosition = 'center';
+                setStaticAvatarBackground(introVideo, stage, currentAvatarImg);
             }
         }
     } else {
         // Pages with a static avatar background
-        // (Prescott Timeline falls into this branch automatically, same as
-        // Trivia/Game/Settings - no changes needed here.)
-        introVideo.style.display = 'none';
-        introVideo.pause();
-        stage.style.backgroundImage = `url('${currentAvatarImg}')`;
-        stage.style.backgroundSize = 'cover';
-        stage.style.backgroundPosition = 'center';
+        setStaticAvatarBackground(introVideo, stage, currentAvatarImg);
         content.classList.remove("transparent");
     }
 

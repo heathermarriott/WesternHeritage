@@ -1,4 +1,4 @@
-const CACHE_NAME = 'western-heritage-cache-v22'; // Increment cache version for update
+const CACHE_NAME = 'western-heritage-cache-v24'; // Increment cache version for update
 
 // List of static assets to cache on install. This needs to include every
 // page/script/style/data file the app can navigate or fetch to, not just the
@@ -11,6 +11,8 @@ const STATIC_ASSETS = [
   'index.html',
   'games.html',
   'css/style.css',
+  'css/game-common.css',
+  'js/page-utils.js',
   'js/main.js',
   'js/lang-switcher.js',
   'js/i18n.js',
@@ -139,7 +141,10 @@ self.addEventListener('install', event => {
         await Promise.all(
           STATIC_ASSETS.map(async (assetUrl) => {
             try {
-              await cache.add(assetUrl);
+              const response = await fetch(assetUrl, { cache: 'reload' });
+              if (response.ok) {
+                await cache.put(assetUrl, response);
+              }
             } catch (err) {
               console.error(`Service Worker: Failed to cache static asset ${assetUrl}`, err);
             }

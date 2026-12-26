@@ -1,29 +1,18 @@
 {
   "_comment": "This file contains all the text for the website translated to Italian",
-  "pageTitle": "Centro del Patrimonio dell'Ovest di Prescott",
   "menu": {
-    "openMenuTitle": "Apri Menu",
     "title": "Menu",
     "selectAvatar": "Seleziona Personaggio",
     "askQuestion": "Fai Una Domanda",
     "prescottTrivia": "Quiz su Prescott",
     "firstRodeo": "Primo Rodeo Professionale",
     "prescottTimeline": "Linea del Tempo di Prescott",
-    "games": "Giochi",
-    "settings": "Impostazioni"
-  },
-  "home": {
-    "welcomeMessage": "Clicca sul cappello da cowboy per aprire il menu di navigazione."
+    "games": "Giochi"
   },
   "avatar": {
     "heading": "Seleziona Il Tuo Personaggio",
     "selectedHeading": "Personaggio Selezionato!",
     "selectedMessage": "La tua avventura è pronta per iniziare. Clicca sul cappello da cowboy per aprire il menu di navigazione."
-  },
-  "askQuestion": {
-    "bucky": "Chi era Bucky O'Neill?",
-    "rodeo": "Quando è iniziato il Rodeo di Prescott?",
-    "whoAreYou": "Chi sei?"
   },
   "trivia": {
     "heading": "Quiz su Prescott",
@@ -69,7 +58,6 @@
     "speedMedium": "Media",
     "speedFast": "Veloce",
     "changeSpeed": "Cambia Velocità",
-    "heading": "Rodeo del Cowboy - clicca sul cavallo",
     "leanLeft": "INCLINA A SINISTRA",
     "leanRight": "INCLINA A DESTRA",
     "newRide": "Nuova Corsa",
@@ -96,14 +84,6 @@
     "panForGoldModalL3": "Raccogli: Quando una pagliuzza d'oro, una pepita o una gemma viene scoperta, toccala per aggiungerla al tuo bottino. Le rocce grigie non valgono nulla!",
     "panForGoldModalL4": "Gioca Ancora: Quando la padella è vuota, premi 'Nuovo Tentativo' per iniziare una nuova partita. Il tuo punteggio migliore viene salvato.",
     "panForGoldModalCloseBtn": "Capito!",
-    "panForGoldCollectibles": {
-      "rock": "Sasso",
-      "gold_flake": "Pagliuzza d'Oro",
-      "gold_nugget": "Pepita d'Oro",
-      "ruby": "Rubino",
-      "sapphire": "Zaffiro",
-      "emerald": "Smeraldo"
-    },
     "rodeoReflexesTitle": "Riflessi da Rodeo",
     "rodeoReflexesSubtitle": "Resta in equilibrio per 8 secondi per ottenere una 'Corsa Qualificata'. Un sobbalzo di troppo e sei fuori!",
     "rodeoReflexesHudRideTime": "Tempo di Corsa",
@@ -120,26 +100,6 @@
     "rodeoModalL5": "Resisti: Rimani in sella per 8 secondi per una Corsa Qualificata — poi continua per tempo bonus se hai il coraggio!",
     "rodeoReflexesQualifiedRideSuffix": " — Corsa Qualificata!"
   },
-  "settings": {
-    "heading": "Impostazioni",
-    "displaySizeHeading": "Dimensione Schermo",
-    "displaySizeIntro": "Seleziona come deve essere visualizzata l'applicazione.",
-    "languageHeading": "Lingua",
-    "languageIntro": "Seleziona la lingua preferita.",
-    "english": "Inglese",
-    "spanish": "Spagnolo",
-    "german": "Tedesco",
-    "french": "Francese",
-    "italian": "Italiano",
-    "save": "Salva Impostazioni",
-    "saved": "Impostazioni salvate!",
-    "displayLabel": "Schermo:",
-    "languageLabel": "Lingua:"
-  },
-  "common": {
-    "underConstruction": "Questa sezione è in costruzione."
-  },
-
   "timeline": {
   "heading": "Il Sentiero di Prescott",
   "intro": "Tocca un segnaposto per seguire la storia della città, anno dopo anno.",

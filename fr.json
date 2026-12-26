@@ -1,8 +1,6 @@
 {
   "_comment": "This file contains all the text for the website translated to French.",
-  "pageTitle": "Centre du Patrimoine de l'Ouest de Prescott",
   "menu": {
-    "openMenuTitle": "Ouvrir le Menu",
     "title": "Menu",
     "selectAvatar": "Choisir Un Personnage",
     "askQuestion": "Poser Une Question",
@@ -11,18 +9,10 @@
     "prescottTimeline": "Chronologie de Prescott",
     "games": "Jeux"
   },
-  "home": {
-    "welcomeMessage": "Cliquez sur le chapeau de cowboy pour ouvrir le menu de navigation."
-  },
   "avatar": {
     "heading": "Choisissez Votre Personnage",
     "selectedHeading": "Personnage Sélectionné !",
     "selectedMessage": "Votre aventure est prête à commencer. Cliquez sur le chapeau de cowboy pour ouvrir le menu de navigation."
-  },
-  "askQuestion": {
-    "bucky": "Qui était Bucky O'Neill ?",
-    "rodeo": "Quand le rodéo de Prescott a-t-il commencé ?",
-    "whoAreYou": "Qui es-tu ?"
   },
   "trivia": {
     "heading": "Quiz sur Prescott",
@@ -68,7 +58,6 @@
     "speedMedium": "Moyenne",
     "speedFast": "Rapide",
     "changeSpeed": "Changer la Vitesse",
-    "heading": "Rassembler les Cowboys - cliquez sur le cheval",
     "leanLeft": "PENCHER À GAUCHE",
     "leanRight": "PENCHER À DROITE",
     "newRide": "Nouvelle Monte",
@@ -95,14 +84,6 @@
     "panForGoldModalL3": "Ramasser : Une fois qu'un flocon d'or, une pépite ou une gemme est découvert, touchez-le pour l'ajouter à votre butin. Les roches grises ne valent rien !",
     "panForGoldModalL4": "Rejouer : Quand la batée est vide, appuyez sur 'Nouvelle Pelle' pour commencer une nouvelle partie. Votre meilleur score est sauvegardé.",
     "panForGoldModalCloseBtn": "Compris !",
-    "panForGoldCollectibles": {
-      "rock": "Roche",
-      "gold_flake": "Paillette d'Or",
-      "gold_nugget": "Pépite d'Or",
-      "ruby": "Rubis",
-      "sapphire": "Saphir",
-      "emerald": "Émeraude"
-    },
     "rodeoReflexesTitle": "Réflexes de Rodéo",
     "rodeoReflexesSubtitle": "Restez en équilibre pendant 8 secondes pour un 'Ride Qualifié'. Un soubresaut de trop et vous êtes à terre !",
     "rodeoReflexesHudRideTime": "Temps de Monte",
@@ -119,21 +100,6 @@
     "rodeoModalL5": "Tenez la Distance : Restez 8 secondes pour un Ride Qualifié — puis continuez pour du temps bonus si vous osez !",
     "rodeoReflexesQualifiedRideSuffix": " — Ride Qualifié !"
   },
-  "settings": {
-    "heading": "Paramètres",
-    "displaySizeHeading": "Taille d'Affichage",
-    "displaySizeIntro": "Sélectionnez comment l'application doit être affichée.",
-    "languageHeading": "Langue",
-    "languageIntro": "Sélectionnez votre langue préférée.",
-    "save": "Enregistrer les Paramètres",
-    "saved": "Paramètres enregistrés !",
-    "displayLabel": "Affichage :",
-    "languageLabel": "Langue :"
-  },
-  "common": {
-    "underConstruction": "Cette section est en construction."
-  },
-
   "timeline": {
   "heading": "Le Sentier de Prescott",
   "intro": "Touchez un repère pour suivre l'histoire de la ville, année après année.",

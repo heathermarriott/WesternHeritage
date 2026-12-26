@@ -1,6 +1,6 @@
 import { renderPage as renderPageFromModule } from './renderer.js';
 import { loadLanguage as loadLanguageFromModule, applyTranslationsToDom } from './i18n.js';
-import { initializeUI, switchVideo, showStaticAvatar } from './ui.js';
+import { initializeUI, switchVideo } from './ui.js';
 
 // Get references to the main interactive elements on the page
 const hatButton = document.getElementById("hatButton");
@@ -22,8 +22,6 @@ let currentAvatarId = "teddy"; // Add an ID for the current avatar
 let currentPage = localStorage.getItem('lastPage') || "Select Avatar"; // Track the current page
 let translations = {}; // To store the loaded language JSON
 
-// --- MENU CONTROLS ---
-
 // --- PAGE AND CONTENT LOGIC ---
 
 /**
@@ -40,8 +38,6 @@ function renderPage(page) {
         currentAvatarImg,
         currentAvatarId,
         switchVideo,
-        showStaticAvatar: () => showStaticAvatar(currentAvatarImg),
-        loadLanguage,
         updateAvatar: (img, id) => {
             currentAvatarImg = img;
             currentAvatarId = id;
@@ -105,8 +101,7 @@ async function initializeApp() {
         hatButton,
         closeBtn,
         stage,
-        introVideo,
-        content
+        introVideo
     });
 
     const savedLanguage = localStorage.getItem("language") || "en";

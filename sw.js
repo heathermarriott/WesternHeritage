@@ -1,4 +1,4 @@
-const CACHE_NAME = 'western-heritage-cache-v20'; // Increment cache version for update
+const CACHE_NAME = 'western-heritage-cache-v21'; // Increment cache version for update
 
 // List of static assets to cache on install. This needs to include every
 // page/script/style/data file the app can navigate or fetch to, not just the
@@ -38,13 +38,12 @@ const STATIC_ASSETS = [
   // opportunistic isImage path below.
   'assets/hat.png',
   'assets/teddy.png',
-  'assets/annie.png',
-  'assets/wyatt.png',
+  'assets/bnk.png',
+  'assets/doc.png',
+  'assets/kate.png',
+  'assets/laura.png',
+  'assets/sharlot.png',
   'assets/horse.png',
-  'assets/flags.png',
-  'assets/appIcon1080x1080.png',
-  'assets/PanningForGoldAppIcon.png',
-  'assets/RodeoReflexesAppIcon.png',
   // Self-hosted fonts (replaces the old Google Fonts @import
   'assets/fonts/rye-latin-400-normal.woff2',
   'assets/fonts/rye-latin-400-normal.woff',
@@ -90,7 +89,7 @@ async function syncVideoCache() {
     // files don't sit around filling up storage indefinitely.
     const cachedRequests = await cache.keys();
     for (const request of cachedRequests) {
-      // Only prune .mp4 files that are no longer in the valid list.
+      // Only prune .webm files that are no longer in the valid list.
       if (request.url.endsWith('.webm') && !validUrls.has(request.url)) {
         console.log('Service Worker: Pruning stale cached video:', request.url);
         await cache.delete(request);

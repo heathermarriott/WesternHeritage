@@ -1,8 +1,6 @@
 {
   "_comment": "This file contains all the text for the website translated to Spanish.",
-  "pageTitle": "Centro de Patrimonio del Oeste de Prescott",
   "menu": {
-    "openMenuTitle": "Abrir Menú",
     "title": "Menú",
     "selectAvatar": "Seleccionar Personaje",
     "askQuestion": "Haz Una Pregunta",
@@ -11,18 +9,10 @@
     "prescottTimeline": "Cronología de Prescott",
     "games": "Juegos"
   },
-  "home": {
-    "welcomeMessage": "Haz clic en el sombrero de vaquero para abrir el menú de navegación."
-  },
   "avatar": {
     "heading": "Selecciona Tu Personaje",
     "selectedHeading": "¡Personaje Seleccionado!",
     "selectedMessage": "Tu aventura está por comenzar."
-  },
-  "askQuestion": {
-    "bucky": "¿Quién fue Bucky O'Neill?",
-    "rodeo": "¿Cuándo comenzó el Rodeo de Prescott?",
-    "whoAreYou": "¿Quién eres tú?"
   },
   "trivia": {
     "heading": "Desafío de Trivia de Prescott",
@@ -68,7 +58,6 @@
     "speedMedium": "Media",
     "speedFast": "Rápida",
     "changeSpeed": "Cambiar Velocidad",
-    "heading": "Redada de Vaqueros - haz clic en el caballo",
     "leanLeft": "INCLÍNATE A LA IZQUIERDA",
     "leanRight": "INCLÍNATE A LA DERECHA",
     "newRide": "Nueva Monta",
@@ -95,14 +84,6 @@
     "panForGoldModalL3": "Recoger: Cuando una pepita de oro, gema o roca quede al descubierto, tócala para añadirla a tu botín. ¡Las rocas grises no valen nada!",
     "panForGoldModalL4": "Jugar de Nuevo: Cuando la batea esté vacía, pulsa 'Nueva Pala' para empezar una nueva partida. Tu mejor puntuación se guarda.",
     "panForGoldModalCloseBtn": "¡Entendido!",
-    "panForGoldCollectibles": {
-      "rock": "Roca",
-      "gold_flake": "Hojuela de Oro",
-      "gold_nugget": "Pepita de Oro",
-      "ruby": "Rubí",
-      "sapphire": "Zafiro",
-      "emerald": "Esmeralda"
-    },
     "rodeoReflexesTitle": "Reflejos de Rodeo",
     "rodeoReflexesSubtitle": "Mantén el equilibrio durante 8 segundos para una 'Monta Calificada'. ¡Un brinco de más y estás fuera!",
     "rodeoReflexesHudRideTime": "Tiempo de Monta",
@@ -119,21 +100,6 @@
     "rodeoModalL5": "Aguanta la Distancia: Mantente durante 8 segundos para una Monta Calificada, ¡y sigue por tiempo extra si te atreves!",
     "rodeoReflexesQualifiedRideSuffix": " — ¡Monta Calificada!"
   },
-  "settings": {
-    "heading": "Ajustes",
-    "displaySizeHeading": "Tamaño de Pantalla",
-    "displaySizeIntro": "Selecciona cómo se debe mostrar la aplicación.",
-    "languageHeading": "Idioma",
-    "languageIntro": "Selecciona tu idioma preferido.",
-    "save": "Guardar Ajustes",
-    "saved": "✔ ¡Ajustes guardados!",
-    "displayLabel": "Pantalla:",
-    "languageLabel": "Idioma:"
-  },
-  "common": {
-    "underConstruction": "Esta sección está en construcción."
-  },
-
   "timeline": {
   "heading": "El Sendero de Prescott",
   "intro": "Toca cualquier marcador para seguir la historia del pueblo, año por año.",

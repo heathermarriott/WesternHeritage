@@ -11,7 +11,7 @@ const content = document.getElementById("content");
 const introVideo = document.getElementById("introVideo");
 
 document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
+    if (!document.hidden && introVideo.style.display !== "none" && !introVideo.ended) {
         introVideo.play().catch(() => {});
     }
 });

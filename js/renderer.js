@@ -319,6 +319,7 @@ export function renderPage(page, context) {
                 try {
                     const response = await fetch('questions.txt');
                     const text = await response.text();
+                    if (introVideo.style.display === 'none') return;
                     const firstVideoForAvatar = text.split('\n')
                         .find(line => line.trim().startsWith(currentAvatarId + '|'))
                         ?.split('|')[1]?.trim();
@@ -326,6 +327,7 @@ export function renderPage(page, context) {
                     introVideo.loop = true;
                     context.switchVideo(firstVideoForAvatar || "videos/teddy/TeddyLowRes.webm"); // Fallback if no video found
                 } catch (error) {
+                    if (introVideo.style.display === 'none') return;
                     console.error("Could not set background video for avatar:", error);
                     context.switchVideo("videos/teddy/TeddyLowRes.webm"); // Fallback on error
                 }
